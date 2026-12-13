@@ -99,7 +99,8 @@ class Actor {
     void jump(Tilemap* tilemap);
     void jump(bool little);
     void add_gravity();
-    void add_water_resistence(Tilemap* tilemap);
+    void add_water_resistence_vertical(Tilemap* tilemap);
+    void add_water_resistence_horizontal(Tilemap* tilemap);
     void collision_x(Tilemap*, Sounds* sounds);
     void collision_y(Tilemap*, Sounds* sounds);
     void collision_other(Tilemap*, Sounds* sounds);

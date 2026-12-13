@@ -23,19 +23,13 @@ void Enimy::updateWalk(Tilemap* tilemap, Sounds* sounds) {
     switch (state) {
         case (States::Normal): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
 
-            // if (direction_x == 1) velocity.x = 0.5;
-            // if (direction_x == -1) velocity.x = -0.5;
+            if (direction_x == 1) velocity.x = 0.5;
+            if (direction_x == -1) velocity.x = -0.5;
 
-            if (this->inWater(tilemap)) {
-                if (direction_x == 1) velocity.x = 0.3;
-                if (direction_x == -1) velocity.x = -0.3;
-            } else {
-                if (direction_x == 1) velocity.x = 0.5;
-                if (direction_x == -1) velocity.x = -0.5;
-            }
+            add_water_resistence_horizontal(tilemap);
 
             pos.position.x += velocity.x;
 
@@ -49,7 +43,7 @@ void Enimy::updateWalk(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -82,13 +76,10 @@ void Enimy::updateFly(Tilemap* tilemap, Sounds* sounds) {
         case (States::Normal): {
             velocity.y = 0;
 
-            if (this->inWater(tilemap)) {
-                if (direction_y == 1) velocity.y = 0.25;
-                if (direction_y == -1) velocity.y = -0.25;
-            } else {
-                if (direction_y == 1) velocity.y = 0.5;
-                if (direction_y == -1) velocity.y = -0.5;
-            }
+            if (direction_y == 1) velocity.y = 0.5;
+            if (direction_y == -1) velocity.y = -0.5;
+
+            add_water_resistence_horizontal(tilemap);
             // const int ver = pos.position.y + 32;
             // const int hor = pos.position.x + 16;
             // const int x = ver / 32;
@@ -110,13 +101,10 @@ void Enimy::updateFly(Tilemap* tilemap, Sounds* sounds) {
 
             collision_y(tilemap, sounds);
 
-            if (this->inWater(tilemap)) {
-                if (direction_x == 1) velocity.x = 0.5;
-                if (direction_x == -1) velocity.x = -0.5;
-            } else {
-                if (direction_x == 1) velocity.x = 1;
-                if (direction_x == -1) velocity.x = -1;
-            }
+            if (direction_x == 1) velocity.x = 1;
+            if (direction_x == -1) velocity.x = -1;
+
+            add_water_resistence_horizontal(tilemap);
 
             pos.position.x += velocity.x;
 
@@ -130,7 +118,7 @@ void Enimy::updateFly(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -244,12 +232,13 @@ void Zarik::updateWalk(Tilemap* tilemap, Sounds* sounds) {
             //     }
             // }
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
 
             if (this->specialAction == SpecialAction::Nothing) {
                 if (direction_x == 1) velocity.x = 0.5;
                 if (direction_x == -1) velocity.x = -0.5;
+                add_water_resistence_horizontal(tilemap);
                 pos.position.x += velocity.x;
             }
 
@@ -263,7 +252,7 @@ void Zarik::updateWalk(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -401,7 +390,7 @@ void Box1::updateWalk(Tilemap* tilemap, Sounds* sounds) {
             const bool wasOnGround = on_ground;
             const bool wasFalling = velocity.y > 0.f;
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
             if (!wasOnGround && wasFalling && on_ground && sounds->drop_sound.getStatus() == sf::SoundSource::Status::Stopped) {
                 sounds->drop_sound.play();
@@ -419,7 +408,7 @@ void Box1::updateWalk(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -491,15 +480,13 @@ void Catraca::updateWalk(Tilemap* tilemap, Sounds* sounds) {
             //     }
             // }
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
-            if (this->inWater(tilemap)) {
-                if (direction_x == 1) velocity.x = 0.3;
-                if (direction_x == -1) velocity.x = -0.3;
-            } else {
-                if (direction_x == 1) velocity.x = 0.5;
-                if (direction_x == -1) velocity.x = -0.5;
-            }
+
+            if (direction_x == 1) velocity.x = 0.5;
+            if (direction_x == -1) velocity.x = -0.5;
+
+            add_water_resistence_horizontal(tilemap);
 
             pos.position.x += velocity.x;
 
@@ -513,7 +500,7 @@ void Catraca::updateWalk(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -651,7 +638,7 @@ void Cannon::update(Tilemap* tilemap, Sounds* sounds) {
     switch (state) {
         case (States::Normal): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
 
             if (direction_x == 1) velocity.x = 0.5;
@@ -666,7 +653,7 @@ void Cannon::update(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }
@@ -739,7 +726,7 @@ void Bulletc::update(Tilemap* tilemap, Sounds* sounds) {
         }
         case (States::Dieing): {
             add_gravity();
-            add_water_resistence(tilemap);
+            add_water_resistence_vertical(tilemap);
             if (pos.position.y > (tilemap->H * 32) + 32) state = States::Died;
             break;
         }

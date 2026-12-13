@@ -94,9 +94,6 @@ bool Actor::inWater(Tilemap* tilemap) {
     return tilemap->getTileCharFromPosition(this->pos.position) == 'W';
 }
 void Actor::jump(Tilemap* tilemap) {
-    // if (inWater(tilemap))
-    //     velocity.y = lift * 0.8;
-    // else
     velocity.y = lift;
 }
 void Actor::jump(bool little) {
@@ -106,9 +103,18 @@ void Actor::add_gravity() {
     velocity.y += 1;
     pos.position.y += velocity.y;
 }
-void Actor::add_water_resistence(Tilemap* tilemap) {
+void Actor::add_water_resistence_vertical(Tilemap* tilemap) {
     if (inWater(tilemap)) {
-        velocity.y = velocity.y * 0.2;
+        if (velocity.y < 0) {
+            velocity.y = velocity.y * 0.9;  // UP
+        } else {
+            velocity.y = velocity.y * 0.3;  // DOWN
+        }
+    }
+}
+void Actor::add_water_resistence_horizontal(Tilemap* tilemap) {
+    if (inWater(tilemap)) {
+        velocity.x = velocity.x * 0.5;
     }
 }
 void Actor::set_position(float left, float top) {
@@ -193,7 +199,7 @@ void Actor::updateWalk(Tilemap* tilemap, Sounds* sounds) {
 
     // if (!on_ground || std::abs(velocity.y) > 0.001f) {
     add_gravity();
-    add_water_resistence(tilemap);
+    add_water_resistence_vertical(tilemap);
     // }
     collision_y(tilemap, sounds);
 
