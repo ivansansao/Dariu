@@ -138,7 +138,18 @@ void Dariu::on_collide(std::string where, int i, int j, Tilemap* tilemap, Sounds
             tilemap->map[i][j] = ' ';
             if (sounds->crash_sound.getStatus() == sf::SoundSource::Status::Stopped) sounds->crash_sound.play();
         };
+    } else if (where == "ground") {
+        if (this->velocity.y > 1) {
+            // Tools::log("Impact Actor at ground velocity is: " + to_string(this->velocity.y));
+            if (this->velocity.y > 23) {
+                if (tilemap->map[i][j] == 'b') {
+                    sounds->crash_sound.play();
+                    tilemap->map[i][j] = ' ';
+                }
+            }
+        }
     }
+
     if (tilemap->map[i][left_block] == 'R') {
         die(tilemap, sounds);
     } else if (tilemap->map[i][right_block] == 'R') {

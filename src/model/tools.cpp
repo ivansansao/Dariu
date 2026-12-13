@@ -112,3 +112,7 @@ int Tools::getRandInt(int from, int to) {
     std::uniform_int_distribution<> dis(from, to);
     return dis(gen);
 }
+
+void Tools::log(std::string message) {
+    std::cout << message << std::endl;
+}
