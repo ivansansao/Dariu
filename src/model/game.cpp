@@ -580,7 +580,7 @@ void Game::check_collisions_enimies() {
             }
         }
 
-        if (dariuJump) dariu.jump();
+        if (dariuJump) dariu.jump(&tilemap);
     }
 
     for (size_t pass = 0; pass < box1s.size(); pass++) {

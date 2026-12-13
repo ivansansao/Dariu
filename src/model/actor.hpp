@@ -4,7 +4,6 @@
 #define ACTOR_H
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
-
 #include <string>
 #include <vector>
 
@@ -95,10 +94,12 @@ class Actor {
     virtual void update_bullets(Tilemap* tilemap, Sounds* sounds);
     virtual void draw_bullets(sf::RenderWindow* w);
 
-    void jump();
+    bool inWater(Tilemap* tilemap);
+
+    void jump(Tilemap* tilemap);
     void jump(bool little);
     void add_gravity();
-    bool onFloor();
+    void add_water_resistence(Tilemap* tilemap);
     void collision_x(Tilemap*, Sounds* sounds);
     void collision_y(Tilemap*, Sounds* sounds);
     void collision_other(Tilemap*, Sounds* sounds);

@@ -31,6 +31,8 @@ class Tilemap {
 
     int getTileNumber(int i, int j);
     char getTileChar(int i, int j);
+    char getTileCharFromPosition(sf::Vector2f position);
+
     point getTileByNameNumber(char name, int number);
     point getMapOppositPortal(int i, int j);
 

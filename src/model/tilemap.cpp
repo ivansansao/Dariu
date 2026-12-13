@@ -136,6 +136,12 @@ char Tilemap::getTileChar(int i, int j) {
     }
     return rs;
 };
+char Tilemap::getTileCharFromPosition(sf::Vector2f position) {
+    int i = static_cast<int>(position.y) / 32;
+    int j = static_cast<int>(position.x) / 32;
+
+    return getTileChar(i, j);
+};
 int Tilemap::getTileNumber(int i, int j) {
     char charNum = map[i][j + 1];
     // int intNum = (int)charNum;

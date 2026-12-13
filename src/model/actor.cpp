@@ -90,8 +90,13 @@ point Actor::getCoord(Tilemap* tilemap, int offset_i, int offset_j) {
 
     return coord;
 }
-
-void Actor::jump() {
+bool Actor::inWater(Tilemap* tilemap) {
+    return tilemap->getTileCharFromPosition(this->pos.position) == 'W';
+}
+void Actor::jump(Tilemap* tilemap) {
+    // if (inWater(tilemap))
+    //     velocity.y = lift * 0.8;
+    // else
     velocity.y = lift;
 }
 void Actor::jump(bool little) {
@@ -100,6 +105,11 @@ void Actor::jump(bool little) {
 void Actor::add_gravity() {
     velocity.y += 1;
     pos.position.y += velocity.y;
+}
+void Actor::add_water_resistence(Tilemap* tilemap) {
+    if (inWater(tilemap)) {
+        velocity.y = velocity.y * 0.2;
+    }
 }
 void Actor::set_position(float left, float top) {
     pos.position.x = left;
@@ -165,7 +175,7 @@ void Actor::updateWalk(Tilemap* tilemap, Sounds* sounds) {
                 if (sounds->jump_sound.getStatus() == sf::SoundSource::Status::Stopped) {
                     sounds->jump_sound.play();
                 }
-                jump();
+                jump(tilemap);
                 up_released = false;
             }
         }
@@ -175,7 +185,7 @@ void Actor::updateWalk(Tilemap* tilemap, Sounds* sounds) {
                 if (sounds->jump_sound.getStatus() == sf::SoundSource::Status::Stopped) {
                     sounds->jump_sound.play();
                 }
-                jump();
+                jump(tilemap);
                 z_released = false;
             }
         }
@@ -183,6 +193,7 @@ void Actor::updateWalk(Tilemap* tilemap, Sounds* sounds) {
 
     // if (!on_ground || std::abs(velocity.y) > 0.001f) {
     add_gravity();
+    add_water_resistence(tilemap);
     // }
     collision_y(tilemap, sounds);
 
