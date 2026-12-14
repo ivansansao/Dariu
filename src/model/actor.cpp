@@ -91,7 +91,22 @@ point Actor::getCoord(Tilemap* tilemap, int offset_i, int offset_j) {
     return coord;
 }
 bool Actor::inWater(Tilemap* tilemap) {
-    return tilemap->getTileCharFromPosition(this->pos.position) == 'W';
+    int i = static_cast<int>(this->pos.position.y) / 32;
+    int j = static_cast<int>(this->pos.position.x) / 32;
+
+    return tilemap->getTileChar(i, j) == 'W' || tilemap->getTileChar(i + 1, j) == 'W';
+}
+bool Actor::completelyInWater(Tilemap* tilemap) {
+    int i = static_cast<int>(this->pos.position.y) / 32;
+    int j = static_cast<int>(this->pos.position.x) / 32;
+
+    return tilemap->getTileChar(i, j) == 'W';
+}
+bool Actor::submersedInWater(Tilemap* tilemap) {
+    int i = static_cast<int>(this->pos.position.y) / 32;
+    int j = static_cast<int>(this->pos.position.x) / 32;
+
+    return tilemap->getTileChar(i, j) == 'W' && tilemap->getTileChar(i - 1, j) == 'W';
 }
 void Actor::jump(Tilemap* tilemap) {
     velocity.y = lift;
@@ -106,9 +121,9 @@ void Actor::add_gravity() {
 void Actor::add_water_resistence_vertical(Tilemap* tilemap) {
     if (inWater(tilemap)) {
         if (velocity.y < 0) {
-            velocity.y = velocity.y * 0.9;  // UP
+            velocity.y = velocity.y * 0.95;  // UP
         } else {
-            velocity.y = velocity.y * 0.3;  // DOWN
+            velocity.y = velocity.y * 0.1;  // DOWN
         }
     }
 }

@@ -180,7 +180,7 @@ void Game::play() {
         catraca->draw(&window);
     }
     for (auto& zarik : zariks) {
-        zarik->draw(&window);
+        zarik->draw(&window, &tilemap);
     }
     for (auto& box1 : box1s) {
         box1->draw(&window);

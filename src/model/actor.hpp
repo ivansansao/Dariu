@@ -95,6 +95,8 @@ class Actor {
     virtual void draw_bullets(sf::RenderWindow* w);
 
     bool inWater(Tilemap* tilemap);
+    bool completelyInWater(Tilemap* tilemap);
+    bool submersedInWater(Tilemap* tilemap);
 
     void jump(Tilemap* tilemap);
     void jump(bool little);

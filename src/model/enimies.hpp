@@ -23,6 +23,7 @@ class Zarik : public Enimy {
     Zarik();
 
     Animation animeEatingSalad;
+    Animation animeSwim;
     double liquors = 0;
     double maxLiquors = 0;
     enum SpecialAction { Nothing,
@@ -33,7 +34,7 @@ class Zarik : public Enimy {
 
     void update(Tilemap* tilemap, Sounds* sounds);
     void updateWalk(Tilemap* tilemap, Sounds* sounds);
-    void draw(sf::RenderWindow* w);
+    void draw(sf::RenderWindow* w, Tilemap* tilemap);
     void on_collide(std::string where, int i, int j, Tilemap* tilemap, Sounds* sounds);
     void on_collide_other(int i, int j, Tilemap* tilemap, Sounds* sounds);
     void die(Tilemap* tilemap, Sounds* sounds);

@@ -191,6 +191,7 @@ void Enimy::die(Tilemap* tilemap, Sounds* sounds) {
 
 Zarik::Zarik() {
     animeEatingSalad.init(4, 0.1f, "./src/asset/image/Zarik/Zarik-eating-salad.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
+    animeSwim.init(2, 0.005f, "./src/asset/image/Zarik/Zarik-swim.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
     (void)actor_tex_fall.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
     (void)actor_tex_jump.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
     (void)actor_tex.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
@@ -272,10 +273,16 @@ void Zarik::updateWalk(Tilemap* tilemap, Sounds* sounds) {
     collision_other(tilemap, sounds);
     collision_portal(tilemap, sounds);
 }
-void Zarik::draw(sf::RenderWindow* w) {
+void Zarik::draw(sf::RenderWindow* w, Tilemap* tilemap) {
     actor_spr.setPosition({pos.position.x, pos.position.y});
 
-    if (on_ground) {
+    if (this->inWater(tilemap)) {
+        const int spriteWidth = static_cast<int>(pos.size.x);
+        const int spriteHeight = static_cast<int>(pos.size.y);
+        animeSwim.anime(sf::IntRect({Tools::getStartSprite(animeSwim.getFrame(), direction_x) * spriteWidth, 0}, {direction_x * spriteWidth, spriteHeight}), direction_x);
+        animeSwim.draw(pos.position.x, pos.position.y, w);
+
+    } else if (on_ground) {
         if (velocity.x == 0) {
             actor_spr.setTexture(actor_tex_idle);
             actor_spr.setTextureRect(sf::IntRect({Tools::getStartSprite((int)i_idle_sprite % 3, direction_x) * 32, 0}, {direction_x * 32, 32}));
@@ -562,6 +569,8 @@ Sova::Sova() {
     (void)actor_tex_fall.loadFromFile("./src/asset/image/sova.png");
     (void)actor_tex.loadFromFile("./src/asset/image/sova.png");
     (void)actor_tex_idle.loadFromFile("./src/asset/image/sova.png");
+    (void)actor_tex_jump.loadFromFile("./src/asset/image/Sova-jump.png");
+    (void)actor_tex_fall.loadFromFile("./src/asset/image/Sova-fall.png");
     actorJetpack.init(3, 0.5f, "./src/asset/image/Sova-jetpack.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
 };
 
@@ -582,7 +591,9 @@ void Sova::update(Tilemap* tilemap, Sounds* sounds) {
                 if (this->jetPackFuel <= 0)
                     this->jetPackFuel = 100;
             } else {
-                this->jetPack = true;
+                if (!this->inWater(tilemap)) {
+                    this->jetPack = true;
+                }
             }
         }
     }
@@ -601,10 +612,18 @@ void Sova::draw(sf::RenderWindow* w) {
         actorJetpack.draw(pos.position.x, pos.position.y, w);
         this->drawJetpackTime(w);
     } else {
-        // if (on_ground) {
-        actor_spr.setTexture(actor_tex);
-        actor_spr.setTextureRect(sf::IntRect({Tools::getStartSprite((int)pos.position.x % 6, direction_x * -1) * 32, 0}, {(direction_x * -1) * 32, 32}));
-        // }
+        if (on_ground) {
+            actor_spr.setTexture(actor_tex);
+            actor_spr.setTextureRect(sf::IntRect({Tools::getStartSprite((int)pos.position.x % 6, direction_x * -1) * 32, 0}, {(direction_x * -1) * 32, 32}));
+        } else {
+            if (velocity.y > 0) {  // Fall
+                actor_spr.setTexture(actor_tex_fall);
+                actor_spr.setTextureRect(sf::IntRect({Tools::getStartSprite((int)pos.position.x % 1, direction_x * -1) * 32, 0}, {(direction_x * -1) * 32, 32}));
+            } else {
+                actor_spr.setTexture(actor_tex_jump);
+                actor_spr.setTextureRect(sf::IntRect({Tools::getStartSprite((int)pos.position.x % 1, direction_x * -1) * 32, 0}, {(direction_x * -1) * 32, 32}));
+            }
+        }
         w->draw(actor_spr);
     }
     Enimy::draw_bullets(w);
