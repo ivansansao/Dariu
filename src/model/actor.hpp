@@ -78,6 +78,8 @@ class Actor {
     bool rcontroll_released = true;
     bool zerokey_released = true;
 
+    bool gravityOn = true;
+
     bool onPortal = false;
 
     virtual void draw(sf::RenderWindow* w);

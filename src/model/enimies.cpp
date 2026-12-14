@@ -202,6 +202,10 @@ void Zarik::update(Tilemap* tilemap, Sounds* sounds) {
     Enimy::update(tilemap, sounds);
     this->updates++;
 
+    if (this->updates % 2000 == 0) {
+        this->gravityOn = !this->gravityOn;
+    }
+
     if (this->liquors > 0) {
         if (this->specialAction != SpecialAction::EatingSalad) {
             this->specialAction = SpecialAction::EatingSalad;
@@ -232,7 +236,13 @@ void Zarik::updateWalk(Tilemap* tilemap, Sounds* sounds) {
             //         direction_x = -direction_x;
             //     }
             // }
-            add_gravity();
+            if (gravityOn) {
+                add_gravity();
+            } else {
+                if (this->submersedInWater(tilemap)) {
+                    pos.position.y += -0.2;
+                }
+            }
             add_water_resistence_vertical(tilemap);
             collision_y(tilemap, sounds);
 
