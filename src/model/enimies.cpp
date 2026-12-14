@@ -191,7 +191,7 @@ void Enimy::die(Tilemap* tilemap, Sounds* sounds) {
 
 Zarik::Zarik() {
     animeEatingSalad.init(4, 0.1f, "./src/asset/image/Zarik/Zarik-eating-salad.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
-    animeSwim.init(2, 0.005f, "./src/asset/image/Zarik/Zarik-swim.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
+    animeSwim.init(10, 0.05f, "./src/asset/image/Zarik/Zarik-swim.png", sf::IntRect({0, 0}, {32, 32}), true, 0, 0, false);
     (void)actor_tex_fall.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
     (void)actor_tex_jump.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
     (void)actor_tex.loadFromFile("./src/asset/image/Zarik/Zarik-run.png");
