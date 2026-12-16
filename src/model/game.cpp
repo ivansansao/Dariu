@@ -265,7 +265,10 @@ void Game::win() {
     window.draw(text_gamewin);
 
     if (!profile.win_code.empty()) {
-        trophy.draw(window, profile.win_code, 0.f, 200.f, true);
+        const auto result = dariu_code::validateFinalCode(profile.win_code);
+        if (result.valid) {
+            trophy.draw(window, profile.win_code, 0.f, 200.f, true);
+        }
     }
 
     // Show fireworks
@@ -869,7 +872,10 @@ void Game::menu_main() {
     window.draw(text_generic);
 
     if (!profile.win_code.empty()) {
-        trophy.draw(window, profile.win_code, 0.f, 0.f);
+        const auto result = dariu_code::validateFinalCode(profile.win_code);
+        if (result.valid) {
+            trophy.draw(window, profile.win_code, 0.f, 0.f);
+        }
     }
 
     window.display();
