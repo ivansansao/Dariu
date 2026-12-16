@@ -12,7 +12,7 @@
 
 using namespace std;
 
-Game::Game() : text_gameover(font_roboto), text_gamewin(font_roboto), text_generic(font_roboto), fireworks_spr(fireworks_tex) {
+Game::Game() : text_gameover(font_roboto), text_gamewin(font_roboto), text_generic(font_roboto), trophy(font_roboto), fireworks_spr(fireworks_tex) {
     bool fullscreen = true;
     if (std::getenv("DARIU_FULLSCREEN")) {
         fullscreen = (std::string)std::getenv("DARIU_FULLSCREEN") == "1";
@@ -40,6 +40,9 @@ Game::Game() : text_gameover(font_roboto), text_gamewin(font_roboto), text_gener
 
     (void)fireworks_tex.loadFromFile("./src/asset/image/fireworks.png");
     fireworks_spr.setTexture(fireworks_tex);
+
+    trophy.init();
+
     fireworks_i = 0;
     fireworks_j = 0;
     window.setMouseCursorVisible(false);
@@ -251,30 +254,23 @@ void Game::win() {
     text_gamewin.setCharacterSize(60);
     text_gamewin.setFillColor(sf::Color::White);
     text_gamewin.setString(L"Parabéns, você ganhou!!!");
-    text_gamewin.setPosition({600 - text_gamewin.getGlobalBounds().size.x / 2, window.getSize().y / 2.f - text_gamewin.getGlobalBounds().size.y / 2});
+    text_gamewin.setPosition({(window.getSize().x / 4) - (text_gamewin.getGlobalBounds().size.x / 2), window.getSize().y / 2.f - text_gamewin.getGlobalBounds().size.y / 2});
     window.draw(text_gamewin);
 
     text_gamewin.setFont(font_roboto);
     text_gamewin.setCharacterSize(16);
     text_gamewin.setFillColor(sf::Color::White);
     text_gamewin.setString(L"V - Voltar ao menu");
-    text_gamewin.setPosition({600 - text_gamewin.getGlobalBounds().size.x / 2, window.getSize().y / 2.f - text_gamewin.getGlobalBounds().size.y / 2 + 120});
+    text_gamewin.setPosition({(window.getSize().x / 4) - (text_gamewin.getGlobalBounds().size.x / 2), window.getSize().y / 2.f - text_gamewin.getGlobalBounds().size.y / 2 + 120});
     window.draw(text_gamewin);
 
     if (!profile.win_code.empty()) {
-        sf::String winnerCodeLabel = L"Código do vencedor: ";
-        winnerCodeLabel += profile.win_code;
-        text_gamewin.setCharacterSize(20);
-        text_gamewin.setFillColor(sf::Color::Yellow);
-        text_gamewin.setString(winnerCodeLabel);
-        text_gamewin.setPosition({600 - text_gamewin.getGlobalBounds().size.x / 2,
-                                  window.getSize().y / 2.f - text_gamewin.getGlobalBounds().size.y / 2 + 160});
-        window.draw(text_gamewin);
+        trophy.draw(window, profile.win_code, 0.f, 200.f, true);
     }
 
     // Show fireworks
 
-    fireworks_spr.setPosition({500, 100});
+    fireworks_spr.setPosition({(window.getSize().x / 4) - (fireworks_spr.getGlobalBounds().size.x / 2), 100});
     fireworks_spr.setTextureRect(sf::IntRect({(int)fireworks_j * 256, (int)fireworks_i * 256}, {256, 256}));
     fireworks_j += 0.3;
     if ((int)fireworks_j > 5) {
@@ -285,7 +281,6 @@ void Game::win() {
         fireworks_j = 0;
         fireworks_i = 0;
     }
-
     window.draw(fireworks_spr);
 
     window.display();
@@ -873,23 +868,8 @@ void Game::menu_main() {
     text_generic.setPosition({static_cast<float>(left), static_cast<float>(top)});
     window.draw(text_generic);
 
-    left = 50;
-    line = 0;
-
     if (!profile.win_code.empty()) {
-        text_generic.setCharacterSize(16);
-        text_generic.setFillColor(sf::Color::White);
-        text_generic.setString(L"Código do vencedor: ");
-        top = 64 + (40 * line++);
-        text_generic.setPosition({static_cast<float>(left), static_cast<float>(top)});
-        window.draw(text_generic);
-
-        const float codeLeft = static_cast<float>(left) + text_generic.getGlobalBounds().size.x;
-        text_generic.setFillColor(sf::Color::Yellow);
-        text_generic.setString(profile.win_code);
-        text_generic.setPosition({codeLeft, static_cast<float>(top)});
-        window.draw(text_generic);
-        text_generic.setFillColor(sf::Color::White);
+        trophy.draw(window, profile.win_code, 0.f, 0.f);
     }
 
     window.display();

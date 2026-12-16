@@ -17,7 +17,7 @@ endif
 CXXFLAGS=$(DEBUG) $(OPT) $(WARN) $(CPPVERSION) $(SFML_CFLAGS)
 LDFLAGS=$(SFML_LIBS)
 LD=g++
-OBJS= main.o game.o dariu.o tilemap.o tools.o actor.o animation.o score.o enimies.o plataform.o sounds.o bulletgun.o rect.o secret.o
+OBJS= main.o game.o dariu.o tilemap.o tools.o actor.o animation.o score.o enimies.o plataform.o sounds.o bulletgun.o rect.o secret.o trophy.o
 RUN_ARGS?=2
 .PHONY: all run clean clean-target
 
@@ -52,3 +52,4 @@ plataform.o: ./src/model/plataform.cpp ; $(CXX) -c $(CXXFLAGS) ./src/model/plata
 sounds.o: ./src/model/sounds.cpp ; $(CXX) -c $(CXXFLAGS) ./src/model/sounds.cpp -o sounds.o
 rect.o: ./src/model/rect.cpp ; $(CXX) -c $(CXXFLAGS) ./src/model/rect.cpp -o rect.o
 secret.o: ./src/model/secret.cpp ; $(CXX) -c $(CXXFLAGS) ./src/model/secret.cpp -o secret.o
+trophy.o: ./src/model/trophy.cpp ; $(CXX) -c $(CXXFLAGS) ./src/model/trophy.cpp -o trophy.o

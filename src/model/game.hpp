@@ -14,6 +14,7 @@
 #include "enimies.hpp"
 #include "sounds.hpp"
 #include "tilemap.hpp"
+#include "trophy.hpp"
 
 class Game {
    public:
@@ -33,6 +34,7 @@ class Game {
 
     sf::Text text_gamewin;
     sf::Text text_generic;
+    Trophy trophy;
 
     enum pages {
         GAME_PLAY,
