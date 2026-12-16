@@ -72,7 +72,7 @@ class Game {
 
     static const int menuopc_size = 5;
     static std::string menuopc[menuopc_size];
-    const std::string version = "25.10.18";
+    const std::string version = "26.12.16";
 
     int menuopc_selected = 0;
     bool key_released = true;
