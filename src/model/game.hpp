@@ -84,6 +84,7 @@ class Game {
         int best_miliseconds_playtime = 0;
         uint32_t locker = 0;
         std::string password = "";
+        std::string win_code = "";
     } profile;
 
     Dariu dariu;

@@ -224,6 +224,7 @@ void Game::reset() {
     this->profile.curr_miliseconds_playtime = 0;
     this->profile.locker = 0;
     this->profile.password = "";
+    this->profile.win_code = "";
     this->phase_current = 0;
     this->game_loaded = false;
 
@@ -628,6 +629,8 @@ void Game::load_profile() {
             this->profile.locker = std::stoul(line.substr(line.find(":") + 1, 80));
         } else if (line.find("password:") == 0) {
             this->profile.password = std::string(line.substr(line.find(":") + 1, 80));
+        } else if (line.find("win_code:") == 0) {
+            this->profile.win_code = line.substr(line.find(":") + 1, 50);
         }
         i++;
     }
@@ -648,6 +651,7 @@ void Game::save_profile() {
     MyFile << "best_miliseconds_playtime:" + to_string(profile.best_miliseconds_playtime) << endl;
     MyFile << "locker:" + to_string(profile.locker) << endl;
     MyFile << "password:" + profile.password << endl;
+    MyFile << "win_code:" + profile.win_code.substr(0, 50) << endl;
     MyFile.close();
 }
 bool Game::is_valid_profile() {
@@ -695,6 +699,7 @@ void Game::new_profile() {
     this->profile.best_miliseconds_playtime = 0;
     this->profile.locker = 0;
     this->profile.password = "";
+    this->profile.win_code = "";
     this->dariu.score.darius = 10;
 }
 /**
@@ -854,6 +859,15 @@ void Game::menu_main() {
     top = 64 + (40 * line++);
     text_generic.setPosition({static_cast<float>(left), static_cast<float>(top)});
     window.draw(text_generic);
+
+    if (!profile.win_code.empty()) {
+        sf::String winnerCodeLabel = L"Código do vencedor: ";
+        winnerCodeLabel += profile.win_code;
+        text_generic.setString(winnerCodeLabel);
+        top = 64 + (40 * line++);
+        text_generic.setPosition({static_cast<float>(left), static_cast<float>(top)});
+        window.draw(text_generic);
+    }
 
     window.display();
 }
