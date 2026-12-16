@@ -94,7 +94,7 @@ bool Actor::inWater(Tilemap* tilemap) {
     int i = static_cast<int>(this->pos.position.y) / 32;
     int j = static_cast<int>(this->pos.position.x) / 32;
 
-    return tilemap->getTileChar(i, j) == 'W' || tilemap->getTileChar(i + 1, j) == 'W';
+    return tilemap->getTileChar(i, j) == 'W' || tilemap->getTileChar(i + 1, j) == 'W' || tilemap->getTileChar(i, j + 1) == 'W';
 }
 bool Actor::completelyInWater(Tilemap* tilemap) {
     int i = static_cast<int>(this->pos.position.y) / 32;

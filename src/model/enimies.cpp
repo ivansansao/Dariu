@@ -205,6 +205,9 @@ void Zarik::update(Tilemap* tilemap, Sounds* sounds) {
     if (this->updates % 2000 == 0) {
         this->gravityOn = !this->gravityOn;
     }
+    if (gravityOn == false && !this->completelyInWater(tilemap)) {
+        gravityOn = true;
+    }
 
     if (this->liquors > 0) {
         if (this->specialAction != SpecialAction::EatingSalad) {
