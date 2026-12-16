@@ -8,6 +8,7 @@
 #include <iomanip>
 
 #include "iostream"
+#include "secret.hpp"
 
 using namespace std;
 
@@ -159,6 +160,7 @@ void Game::play() {
             load_phase();
         } else {
             page = pages::GAME_WIN;
+            this->profile.win_code = dariu_code::generateFinalCode();
             if (this->profile.curr_miliseconds_playtime < this->profile.best_miliseconds_playtime || !this->profile.best_miliseconds_playtime) {
                 this->profile.best_miliseconds_playtime = this->profile.curr_miliseconds_playtime;
             }
